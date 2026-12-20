@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#18364D">
+<title>قرطاسية الأنوار | سجل دوام الموظفين</title>
+
+<style>
+:root {
+  --navy:#18364D;
+  --navy2:#254D67;
+  --gold:#D6B879;
+  --paper:#F5F0E5;
+  --white:#FFFFFF;
+  --ink:#263746;
+  --muted:#87939C;
+  --green:#248363;
+  --red:#C65B58;
+  --border:#E9E3D7;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Tahoma,Arial,sans-serif;
+}
+
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+
+.header {
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;
+  padding:23px 18px 30px;
+  border-bottom:4px solid var(--gold);
+}
+
+.header-inner {
+  max-width:1050px;
+  margin:auto;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon {
+  background:#ffffff18;
+  border:1px solid #ffffff35;
+  border-radius:13px;
+  padding:12px;
+  font-size:25px;
+}
+
+.brand h1 {
+  margin:0;
+  font-size:23px;
+}
+
+.brand p {
+  margin:5px 0 0;
+  color:var(--gold);
+  font-size:12px;
+}
+
+.welcome { margin-top:22px; }
+
+.welcome h2 {
+  margin:0 0 7px;
+  font-size:21px;
+}
+
+.welcome p {
+  color:#D7E0E8;
+  font-size:13px;
+  margin:0;
+}
+
+.container {
+  max-width:1050px;
+  margin:22px auto;
+  padding:0 14px;
+}
+
+.section-title {
+  font-size:17px;
+  font-weight:bold;
+  margin:22px 0 12px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:11px;
+}
+
+.stat {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:16px 12px;
+  box-shadow:0 4px 12px #18364D08;
+}
+
+.stat-icon { font-size:20px; }
+
+.stat h2 {
+  font-size:20px;
+  margin:10px 0 5px;
+  color:var(--navy);
+}
+
+.stat p {
+  color:var(--muted);
+  font-size:11px;
+  margin:0;
+}
+
+.salary-card {
+  grid-column:span 2;
+  background:linear-gradient(135deg,#FFFDF7,#F7EEDB);
+  border:1px solid var(--gold);
+}
+
+.salary-card h2 {
+  color:var(--green);
+  font-size:25px;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  margin-top:15px;
+  box-shadow:0 4px 12px #18364D08;
+}
+
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.toolbar select {
+  border:1px solid var(--border);
+  background:#FAF9F6;
+  padding:11px;
+  border-radius:9px;
+  color:var(--ink);
+}
+
+.btn {
+  border:0;
+  background:var(--navy);
+  color:white;
+  border-radius:9px;
+  padding:11px 14px;
+  font-size:12px;
+}
+
+.btn.gold {
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:bold;
+}
+
+.btn.light {
+  background:#EEF1F3;
+  color:var(--navy);
+}
+
+.btn.danger {
+  background:#FBECEC;
+  color:var(--red);
+}
+
+.calendar {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:16px;
+}
+
+.day {
+  border:1px solid var(--border);
+  background:#FFFEFC;
+  border-radius:13px;
+  padding:14px;
+}
+
+.day-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+  gap:6px;
+}
+
+.day-title {
+  font-weight:bold;
+  font-size:13px;
+}
+
+.day-date {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.badge {
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:10px;
+  background:#EEF1F3;
+}
+
+.badge.work {
+  background:#E6F3EC;
+  color:var(--green);
+}
+
+.badge.off {
+  background:#FFF1D9;
+  color:#98712E;
+}
+
+.badge.absent {
+  background:#FBE9E8;
+  color:var(--red);
+}
+
+.inputs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.field label {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+.field input,.field select {
+  width:100%;
+  min-width:0;
+  padding:10px 7px;
+  background:#F8F8F6;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:12px;
+}
+
+.day-result {
+  margin-top:13px;
+  padding:10px;
+  background:#EDF5EF;
+  color:#247653;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  gap:5px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+
+.actions button { flex:1; }
+
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
+}
+
+.footer {
+  text-align:center;
+  padding:25px 10px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:650px) {
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .calendar { grid-template-columns:1fr; }
+  .header h1 { font-size:20px; }
+  .toolbar { align-items:stretch; }
+  .toolbar select { flex:1; }
+  .salary-card { grid-column:span 2; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+
+    <div class="brand">
+      <div class="brand-icon">📚</div>
+      <div>
+        <h1>قرطاسية الأنوار</h1>
+        <p>نظام متابعة ساعات الدوام</p>
+      </div>
+    </div>
+
+    <div class="welcome">
+      <h2>أهلاً بك في سجل دوام الموظفين ✨</h2>
+      <p>نظّم وقتك، وسجّل ساعات عملك بكل سهولة.</p>
+    </div>
+
+    <div class="welcome">
+      <h2>سجل دوام حيدر الحماد</h2>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="section-title">📊 ملخص الدوام الشهري</div>
+
+  <section class="stats">
+
+    <div class="stat">
+      <div class="stat-icon">⏱️</div>
+      <h2 id="totalHours">0 س 0 د</h2>
+      <p>إجمالي ساعات العمل</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">📅</div>
+      <h2 id="workDays">0</h2>
+      <p>أيام العمل</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🌿</div>
+      <h2 id="offDays">0</h2>
+      <p>الإجازات</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">📌</div>
+      <h2 id="absentDays">0</h2>
+      <p>أيام الغياب</p>
+    </div>
+
+    <div class="stat salary-card">
+      <div class="stat-icon">💰</div>
+      <h2 id="totalSalary">0.00 ريال</h2>
+      <p>إجمالي الراتب المستحق (6 ريالات للساعة)</p>
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <div class="section-title" style="margin-top:0">
+      📖 تقويم الدوام
+    </div>
+
+    <div class="toolbar">
+      <select id="month"></select>
+      <select id="year"></select>
+
+      <button class="btn gold" onclick="goToday()">
+        اليوم الحالي
+      </button>
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+
+    <div class="actions">
+
+      <button class="btn" onclick="exportReport()">
+        📥 تصدير التقرير
+      </button>
+
+      <button class="btn light" onclick="clearMonth()">
+        🗑️ مسح الشهر
+      </button>
+
+    </div>
+
+  </section>
+
+  <div class="footer">
+    قرطاسية الأنوار © 2026
+    <br>
+    نظام سجل الدوام الشخصي
+  </div>
+
+</main>
+
+<script>
+
+// ==========================
+// الإعدادات الأساسية
+// ==========================
+
+const months = [
+"يناير","فبراير","مارس","أبريل",
+"مايو","يونيو","يوليو","أغسطس",
+"سبتمبر","أكتوبر","نوفمبر","ديسمبر"
+];
+
+const weekdays = [
+"الأحد","الإثنين","الثلاثاء",
+"الأربعاء","الخميس","الجمعة","السبت"
+];
+
+// أجر الساعة
+const hourlyRate = 6;
+
+const now = new Date();
+
+let currentMonth = now.getMonth();
+let currentYear = now.getFullYear();
+
+const monthSelect = document.getElementById("month");
+const yearSelect = document.getElementById("year");
+
+
+// ==========================
+// تجهيز الأشهر والسنوات
+// ==========================
+
+months.forEach((month,index) => {
+  monthSelect.add(new Option(month,index));
+});
+
+for(let y = currentYear - 5;
+    y <= currentYear + 5; y++) {
+  yearSelect.add(new Option(y,y));
+}
+
+monthSelect.value = currentMonth;
+yearSelect.value = currentYear;
+
+
+// ==========================
+// حفظ واسترجاع البيانات
+// ==========================
+
+function getKey() {
+  return `alanwar-${currentYear}-${currentMonth}`;
+}
+
+function getData() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(getKey()) || "{}"
+    );
+  } catch {
+    return {};
+  }
+}
+
+function saveData(data) {
+  localStorage.setItem(
+    getKey(),
+    JSON.stringify(data)
+  );
+}
+
+
+// ==========================
+// حساب ساعات العمل
+// ==========================
+
+function calculate(start,end,breakMinutes) {
+
+  if(!start || !end) return 0;
+
+  const [sh,sm] = start.split(":").map(Number);
+  const [eh,em] = end.split(":").map(Number);
+
+  let first = sh * 60 + sm;
+  let last = eh * 60 + em;
+
+  let difference = last - first;
+
+  if(difference < 0) {
+    difference += 1440;
+  }
+
+  difference -= Number(breakMinutes || 0);
+
+  return Math.max(0,difference);
+}
+
+function formatTime(minutes) {
+
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+
+  return `${hours} س ${mins} د`;
+}
+
+
+// ==========================
+// تحديث بيانات اليوم
+// ==========================
+
+function updateDay(day,field,value) {
+
+  const data = getData();
+
+  if(!data[day]) {
+    data[day] = {
+      start:"",
+      end:"",
+      break:0,
+      status:"work"
+    };
+  }
+
+  data[day][field] = value;
+
+  saveData(data);
+
+  render();
+}
+
+
+// ==========================
+// إنشاء التقويم وحساب الراتب
+// ==========================
+
+function render() {
+
+  currentMonth = Number(monthSelect.value);
+  currentYear = Number(yearSelect.value);
+
+  const data = getData();
+
+  const count = new Date(
+    currentYear,
+    currentMonth + 1,
+    0
+  ).getDate();
+
+  let html = "";
+
+  let total = 0;
+  let work = 0;
+  let off = 0;
+  let absent = 0;
+
+  for(let day=1; day<=count; day++) {
+
+    const date = new Date(
+      currentYear,
+      currentMonth,
+      day
+    );
+
+    const info = data[day] || {
+      start:"",
+      end:"",
+      break:0,
+      status:"work"
+    };
+
+    const duration =
+      info.status === "work"
+      ? calculate(info.start,info.end,info.break)
+      : 0;
+
+    total += duration;
+
+    if(info.status === "work" && duration > 0) work++;
+    if(info.status === "off") off++;
+    if(info.status === "absent") absent++;
+
+    let statusText = "دوام";
+    let statusClass = "work";
+
+    if(info.status === "off") {
+      statusText = "إجازة";
+      statusClass = "off";
+    }
+
+    if(info.status === "absent") {
+      statusText = "غياب";
+      statusClass = "absent";
+    }
+
+    html += `
+      <article class="day">
+
+        <div class="day-top">
+          <div>
+            <div class="day-title">
+              ${weekdays[date.getDay()]}
+            </div>
+
+            <div class="day-date">
+              ${day} ${months[currentMonth]} ${currentYear}
+            </div>
+          </div>
+
+          <span class="badge ${statusClass}">
+            ${statusText}
+          </span>
+        </div>
+
+        <div class="inputs">
+
+          <div class="field">
+            <label>🕓 الحضور</label>
+            <input
+              type="time"
+              value="${info.start}"
+              ${info.status !== "work" ? "disabled" : ""}
+              onchange="updateDay(${day},'start',this.value)"
+            >
+          </div>
+
+          <div class="field">
+            <label>🕚 الانصراف</label>
+            <input
+              type="time"
+              value="${info.end}"
+              ${info.status !== "work" ? "disabled" : ""}
+              onchange="updateDay(${day},'end',this.value)"
+            >
+          </div>
+
+          <div class="field">
+            <label>☕ الاستراحة بالدقائق</label>
+            <input
+              type="number"
+              min="0"
+              max="1440"
+              value="${info.break || 0}"
+              ${info.status !== "work" ? "disabled" : ""}
+              onchange="updateDay(${day},'break',this.value)"
+            >
+          </div>
+
+          <div class="field">
+            <label>حالة اليوم</label>
+
+            <select
+              onchange="updateDay(${day},'status',this.value)"
+            >
+              <option value="work"
+                ${info.status === "work" ? "selected" : ""}>
+                دوام
+              </option>
+
+              <option value="off"
+                ${info.status === "off" ? "selected" : ""}>
+                إجازة
+              </option>
+
+              <option value="absent"
+                ${info.status === "absent" ? "selected" : ""}>
+                غياب
+              </option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="day-result">
+          <span>صافي الدوام</span>
+          <span>${formatTime(duration)}</span>
+        </div>
+
+        <div class="day-result">
+          <span>أجر اليوم</span>
+          <span>${(duration / 60 * hourlyRate).toFixed(2)} ريال</span>
+        </div>
+
+      </article>
+    `;
+  }
+
+  document.getElementById("calendar").innerHTML = html;
+
+  // إجمالي ساعات العمل
+  document.getElementById("totalHours")
+    .textContent = formatTime(total);
+
+  // عدد أيام العمل والإجازات والغياب
+  document.getElementById("workDays")
+    .textContent = work;
+
+  document.getElementById("offDays")
+    .textContent = off;
+
+  document.getElementById("absentDays")
+    .textContent = absent;
+
+  // حساب إجمالي الراتب
+  const totalSalary = (total / 60) * hourlyRate;
+
+  document.getElementById("totalSalary")
+    .textContent = totalSalary.toFixed(2) + " ريال";
+}
+
+
+// ==========================
+// الانتقال بين الأشهر
+// ==========================
+
+monthSelect.addEventListener("change",render);
+yearSelect.addEventListener("change",render);
+
+function goToday() {
+  monthSelect.value = now.getMonth();
+  yearSelect.value = now.getFullYear();
+  render();
+}
+
+
+// ==========================
+// مسح بيانات الشهر
+// ==========================
+
+function clearMonth() {
+
+  if(!confirm("هل تريد مسح بيانات هذا الشهر؟")) {
+    return;
+  }
+
+  localStorage.removeItem(getKey());
+
+  render();
+}
+
+
+// ==========================
+// تصدير تقرير Excel
+// ==========================
+
+function exportReport() {
+
+  const data = getData();
+
+  const rows = [[
+    "اليوم",
+    "التاريخ",
+    "الحالة",
+    "الحضور",
+    "الانصراف",
+    "الاستراحة",
+    "صافي ساعات العمل",
+    "أجر اليوم"
+  ]];
+
+  const count = new Date(
+    currentYear,
+    currentMonth + 1,
+    0
+  ).getDate();
+
+  for(let day=1; day<=count; day++) {
+
+    const info = data[day] || {
+      start:"",
+      end:"",
+      break:0,
+      status:"work"
+    };
+
+    const date = new Date(
+      currentYear,
+      currentMonth,
+      day
+    );
+
+    const status = {
+      work:"دوام",
+      off:"إجازة",
+      absent:"غياب"
+    }[info.status];
+
+    const duration =
+      info.status === "work"
+      ? calculate(info.start,info.end,info.break)
+      : 0;
+
+    const salary = (duration / 60) * hourlyRate;
+
+    rows.push([
+      weekdays[date.getDay()],
+      `${day}/${currentMonth+1}/${currentYear}`,
+      status,
+      info.start,
+      info.end,
+      info.break,
+      formatTime(duration),
+      salary.toFixed(2) + " ريال"
+    ]);
+  }
+
+  const csv = "\uFEFF" +
+    rows.map(row =>
+      row.map(value =>
+        `"${String(value).replace(/"/g,'""')}"`
+      ).join(",")
+    ).join("\n");
+
+  const blob = new Blob(
+    [csv],
+    {type:"text/csv;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.download =
+    `دوامي-${currentYear}-${currentMonth+1}.csv`;
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+
+// ==========================
+// تشغيل النظام
+// ==========================
+
+render();
+
+</script>
+
+</body>
+</html>
